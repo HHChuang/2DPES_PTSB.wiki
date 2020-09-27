@@ -7,4 +7,4 @@
 - Here we introduce an artificial reaction coordinate (ARC) to connect two IRCs, and then build a numerical 2D-PES.
 - This is more general that IRC ends at local minimum. 
 ## Part 3. Partial OPT of 2D-PES
-- Since we only define two axes properly, for the rest area may deviate, thus we do Golden-section search to partial optimize (OPT) these grid points.
+- Since we only define two axes properly, for the rest area it may deviate, thus we do Golden-section search to partial optimize (OPT) these grid points.
