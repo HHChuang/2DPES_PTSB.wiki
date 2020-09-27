@@ -23,25 +23,61 @@ Here, we review and demonstrate rigid scan for one- and two-dimensional cases. I
 
 ### **1.1. One-dimensional case: H<sub>2</sub>  dissociation** 
 - Code:
-  1. [run1DBond](https://github.com/HHChuang/EST-tool/blob/master/run1DBond.sh)
-  2. [checkGau](https://github.com/HHChuang/EST-tool/blob/master/checkGau)
+  1. [run1DBond](https://github.com/HHChuang/EST-tool/blob/master/run1DBond)
+  2. [checkGau](https://github.com/HHChuang/EST-tool/blob/master/checkGau) 
 - Generate Gaussian input files by script `run1DBond`, and then calculate electronic structure by *Gaussian16*. 
   1. Set up initial bond/final bond length (i.e., the value of Ri and Rf in the following screenshot), and also decide how many steps.  
      - <div style='float: center'>
-            <img style='width: 300px' src="./Fig/run1DBond.png"></img>
+            <img style='width: 200px' src="./Fig/run1DBond.png"></img>
         </div>
   2. Collect PEC by `checkGau`
+       - PATH of rawdata: [https://github.com/HHChuang/2DPES_PTSB/tree/master/run/Part1_symmetric/H2](https://github.com/HHChuang/2DPES_PTSB/tree/master/run/Part1_symmetric/H2)
        - ` ]$ checkGau all`
        - The output names SP.dat, which has varied explicit energies along the H-H bond length.
        - <div style='float: center'>
             <img style='width: 400px' src="./Fig/checkGau_H2.png"></img>
         </div>
-  3. Resulting PEC.  
+       
+  3. Resulting PEC of H<sub>2</sub> dissociation is shown below. 
      - <div style='float: center'>
             <img style='width: 300px' src="./Fig/H2_PEC.png"></img>
         </div> 
     <!-- important interpretation: 1. dissociation energy, 2. curvature in the well -->
     
 ### **1.2. Two-dimensional case: H<sub>2</sub>+H exchange reaction** 
-
+Here, we test the built-in function in *Gaussian16* to generate a PES with rigid scan. By defining two reaction coordinates as the two bond lengths of a linear H<sub>2</sub> + H exchange reaction, a 2D-PES can be generated. 
+- PATH of rawdata: [https://github.com/HHChuang/2DPES_PTSB/tree/master/run/Part1_symmetric/H2_H](https://github.com/HHChuang/2DPES_PTSB/tree/master/run/Part1_symmetric/H2_H)
+- 2D-PES is shown below. The first reaction coordinate (x-axis) is the bond length between H1-H2, and the second one (y-axis) is H2-H3. Left: contour, right: 3D plot with z-axis as its energy. 
+    - <div style='float: center'>
+            <img style='width: 400px' src="./Fig/H2_H_PES.png"></img>
+        </div> 
+    - Cite figures from doi : 10.6342/NTU20201503
+- Compare different cut of one-dimensional slices. Top: cut at H2-H3 at 0.7 angstrom, bottom: minimum energy path is the IRC in this plot. 
+    - <div style='float: center'>             
+            <img style='width: 300px' src="./Fig/H2_H_PEC.png"></img>
+        </div> 
+    - Cite figures from doi : 10.6342/NTU20201503
+    
 ## **2. Reaction coordinates: intrinsic reaction coordinates of TS1 and TS2** 
+
+- Mechanism of methoxyl radical isomerization.
+    - <div style='float: center'>
+        <img style='width: 300px' src="./Fig/H3CO_mech.png"></img>
+    </div>
+- Detail processes of how to generate a 2D-PES of PTSB.
+  - Code
+     1. getIRCcurve, getIRCstruc, rev1Dstruc, checkGau 
+  - PATH of rawdata: [https://github.com/HHChuang/2DPES_PTSB/tree/master/run/Part1_symmetric/H3CO](https://github.com/HHChuang/2DPES_PTSB/tree/master/run/Part1_symmetric/H3CO)
+  1. 
+  2. 
+    
+- Resulting PES in its 3D plot and contour.
+    - <div style='float: center'>
+        <img style='width: 300px' src="./Fig/H3CO_3D.png"></img>
+    </div>
+
+    - <div style='float: center'>
+        <img style='width: 300px' src="./Fig/H3CO_contour.png"></img>
+    </div>
+    
+    - Cite above figures from [JCTC 2020, 16, 4050.](https://pubs.acs.org/doi/10.1021/acs.jctc.0c00172)
