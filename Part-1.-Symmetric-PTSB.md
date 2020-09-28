@@ -68,10 +68,10 @@ Here, we test the built-in function in *Gaussian16* to generate a PES with rigid
   <!-- - Code
      1. getIRCcurve, getIRCstruc, rev1Dstruc, checkGau  -->
   - PATH of rawdata: [https://github.com/HHChuang/2DPES_PTSB/tree/master/run/Part1_symmetric/H3CO](https://github.com/HHChuang/2DPES_PTSB/tree/master/run/Part1_symmetric/H3CO)
-  1. Select a point near VRI region from IRC of TSS1 .
-  2.  Starting from the point selected, obtain the modi fi ed gradient with eq 10 , and proceed to generate a new structure in ARC. 
-  3.  Repeat step 2 until the energy converge to TSS2 . 
-  4.  Generate structures on this asymmetric 2D-PES by combining the shift in the second dimension to the fi rst dimension, and a constrained optimization.
+1. Generate IRC for both TSS s. The IRC for TSS1 leads to TSS2 . 
+2. Align the structures of IRCs. 
+3. Calculate structures di ff erence. 
+4. Generate structures on this symmetric 2D-PES grid and obtains the PES accordingly.
     
 - Resulting PES in its 3D plot and contour.
     - <div style='float: center'>
