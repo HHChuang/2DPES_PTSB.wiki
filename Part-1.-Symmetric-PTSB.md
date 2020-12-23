@@ -57,12 +57,14 @@ Here, we test the built-in function in *Gaussian16* to generate a PES with rigid
 - PATH of rawdata: [https://github.com/HHChuang/2DPES_PTSB/tree/master/run/Part1_symmetric/H2_H](https://github.com/HHChuang/2DPES_PTSB/tree/master/run/Part1_symmetric/H2_H)
 - 2D-PES is shown below. (Cite figures from doi : 10.6342/NTU20201503)
   - The first reaction coordinate (x-axis) is the bond length between H1-H2, and the second one (y-axis) is H2-H3. 
-  - Left: contour, right: 3D plot with z-axis as its energy. 
+  - Left: contour
+  - Right: 3D plot with z-axis as its energy. 
     - <div style='float: center'>
             <img style='width: 400px' src="./Fig/H2_H_PES.png"></img>
         </div> 
 - Compare different cut of one-dimensional slices. (Cite figures from doi : 10.6342/NTU20201503)
-  - Top: cut at H2-H3 at 0.7 angstrom, bottom: minimum energy path is the IRC in this plot. 
+  - Top: cut at H2-H3 at 0.7 angstrom
+  - Bottom: minimum energy path is the IRC in this plot. 
     - <div style='float: center'>             
             <img style='width: 300px' src="./Fig/H2_H_PEC.png"></img>
         </div> 
@@ -85,19 +87,33 @@ Here, we test the built-in function in *Gaussian16* to generate a PES with rigid
      - Code: 
       1.  [`runIRC`: brute force add more grid points of an IRC](https://github.com/HHChuang/EST-tool/blob/master/runIRC)
       2.  [`checkGau`: extract energies](https://github.com/HHChuang/EST-tool/blob/master/checkGau)  
+     - Both TSs are preselected and their first Hessian eigenvectors are orthogonal to each other, where the IRC of TS1 ends at TS2. 
+     - In Gaussian16, the default grid points of an IRC is 10 ([*MaxPoints=10*](https://gaussian.com/irc/)), which is not dense enough for building a PEC. To improve the accuracy, we use the script [`runIRC`](https://github.com/HHChuang/EST-tool/blob/master/runIRC) to test different initial parameters setting, and then choose the best result by [`checkGau`](https://github.com/HHChuang/EST-tool/blob/master/checkGau).
+     - A good choice of an IRC is 
+       - enough grid points, at least 50 grid points for the whole IRC.
+       - the terminal points converge to the desired local minima. 
   2. Align the structures of IRCs. 
      - Code: 
-       1. rot.py  
+       1. [`getCoord`: extract the coordinate of one molecule](https://github.com/HHChuang/EST-tool/blob/master/getCoord)
+       2. [`overlap.py` and `overlap.f90`: use Kabsch algorithm to align two rigid bodies](https://github.com/HHChuang/align2mole)  
+     - Since the Cartesian coordinates may different for two TSs and IRCs, thus we overlap the origin and then rotate molecules in order to get the maximum overlap. 
+     - Detail instruction please check this [page](https://github.com/HHChuang/align2mole), and for the derivation part please check Appendix C of the author's dissertation (doi : 10.6342/NTU20201503). 
   3. Calculate structures difference. 
      - Code: 
-       1.   getCoord
-       2.   getIRCstruc 
-       3.   rev1Dstruc
+       1. [`getIRCstruc `: extract all coordinate within an IRC](https://github.com/HHChuang/EST-tool/blob/master/getIRCstruc)
+       2. [`rev1Dstruc`: reverse the order of molecular coordinate](https://github.com/HHChuang/EST-tool/blob/master/rev1Dstruc)
+       
+     - If we use geometric parameters as reaction coordinate; for example, we can elongate one bond length ($\Delta R=R_f-R_i$), or calculate the difference between two molecular structure in Cartesian coordinate ($\bm{R}=\bm{X_f}-\bm{X_i}$; $\bm{X}=(x_1,y_1,z_1,...x_n,y_n,z_n$)). 
+     - We extract the coordinate within the IRC of TS1 by `getIRCstruc`, and sometimes we need to reverse the order molecules by `rev1Dstruc`. 
   4. Generate structures on this symmetric 2D-PES grid and obtains the PES accordingly.
-    - Code: 
-      1. getPESwStruc
-      2. plot2DPES.py  
- 
+       - Code: 
+         1. [`calcIRCvec`: calculate the structure difference](https://github.com/HHChuang/EST-tool/blob/master/calcIRCvec)
+         2. [`Vscan1D_IRCvec.f90`: add the vector to molecular coordinate in order to generate a new conformer](https://github.com/HHChuang/EST-tool/blob/master/Vscan1D_IRCvec.f90)
+         3. [`getPESwStruc`: extract the structures and energies on a 2D-PES](https://github.com/HHChuang/2DPES_PTSB/blob/master/src/getPESwStruc.sh)
+         4. [`plot2DPESandTraj.py`: plot a 2D-PES](https://github.com/HHChuang/2DPES_PTSB/blob/master/src/plotPESandTraj.py)  
+
+      - Now we then calculate the structure difference by `calcIRCvec`, and then, we scan a whole 2D-PES by `Vscan1D_IRCvec.f90`.    
+      - After standard electronic structure calculation (i.e. Gaussian in this case), we extract the molecular structures as well as the corresponding energies in Hartree by `getPESwStruc`. And then, we plot its 2D-PES by `plot2DPESandTraj.py`.
     
 - Resulting PES in its 3D plot and contour. (Cite figures from [JCTC 2020, 16, 4050.](https://pubs.acs.org/doi/10.1021/acs.jctc.0c00172))
     - <div style='float: center'>
